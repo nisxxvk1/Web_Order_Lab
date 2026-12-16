@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Замовити послугу — Назва проєкту</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Головна навігація">
+      <a href="index.html">На головну</a>
+      <a href="#tariffs">Тарифи</a>
+      <a href="#faq">FAQ</a>
+      <a href="order.html">Замовити</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>[Назва послуги або продукту] для [цільовий сегмент]</h1>
+      <p>[Який конкретний результат отримує клієнт і як швидко.]</p>
+      <a href="#order-form">Оформити заявку</a>
+    </section>
+
+    <section>
+      <h2>Переваги</h2>
+      <ul>
+        <li><strong>[Перевага 1]:</strong> [конкретна цифра, формат або строк].</li>
+        <li><strong>[Перевага 2]:</strong> [що спрощує клієнту вибір чи запуск].</li>
+        <li><strong>[Перевага 3]:</strong> [умови підтримки або змін].</li>
+      </ul>
+    </section>
+
+    <section id="tariffs">
+      <h2>Тарифи</h2>
+      <article>
+        <h3>Базовий — [Ціна] грн</h3>
+        <p>[Склад пакета, обмеження, кількість правок і строк виконання.]</p>
+        <button type="button" data-plan="Базовий">Обрати «Базовий»</button>
+      </article>
+      <article>
+        <h3>Розширений — [Ціна] грн</h3>
+        <p>[Розширений склад, додаткові опції, кількість правок і строк виконання.]</p>
+        <button type="button" data-plan="Розширений">Обрати «Розширений»</button>
+      </article>
+    </section>
+
+    <section>
+      <h2>Доказ довіри</h2>
+      <p>[Власний кейс, фрагмент портфоліо або відгук із дозволом автора; для макета — позначка демонстраційного прикладу.]</p>
+    </section>
+
+    <section id="faq">
+      <h2>Часті запитання</h2>
+      <details><summary>[Запитання 1 про підготовку матеріалів]</summary><p>[Відповідь.]</p></details>
+      <details><summary>[Запитання 2 про строки та правки]</summary><p>[Відповідь.]</p></details>
+      <details><summary>[Запитання 3 про оплату або подальші зміни]</summary><p>[Відповідь.]</p></details>
+    </section>
+
+    <section id="order-form">
+      <h2>Заявка на замовлення</h2>
+      <p><small>Навчальний режим: перевірка виконується у браузері без відправлення даних на сервер.</small></p>
+      <form id="orderForm">
+        <label>
+          Тариф
+          <select id="planSelect" name="plan" required>
+            <option value="">Оберіть тариф</option>
+            <option value="Базовий">Базовий</option>
+            <option value="Розширений">Розширений</option>
+          </select>
+        </label>
+
+        <label>
+          Ім’я або назва проєкту
+          <input type="text" name="clientName" required>
+        </label>
+
+        <label>
+          Електронна пошта
+          <input type="email" name="email" placeholder="name@example.com" required>
+        </label>
+
+        <label>
+          Короткий опис задачі або побажання щодо строку
+          <textarea name="notes"></textarea>
+        </label>
+
+        <button type="submit">Надіслати заявку</button>
+        <output id="formStatus" role="status"></output>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Повернутися на головну сторінку</a></p>
+  </footer>
+
+  <script>
+    const planSelect = document.querySelector('#planSelect');
+    const formStatus = document.querySelector('#formStatus');
+    const orderForm = document.querySelector('#orderForm');
+
+    document.querySelectorAll('[data-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        planSelect.value = btn.dataset.plan;
+        formStatus.textContent = '';
+        planSelect.focus();
+      });
+    });
+
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!orderForm.checkValidity()) {
+        orderForm.reportValidity();
+        return;
+      }
+      formStatus.textContent =
+        'Перевірку пройдено для тарифу «' + planSelect.value + '». Навчальний режим: дані не надіслано.';
+    });
+  </script>
+</body>
+</html>
